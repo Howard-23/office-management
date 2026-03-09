@@ -15,7 +15,7 @@ A comprehensive office management system built with Next.js, Prisma, and Postgre
 
 - **Framework**: Next.js 16 with App Router
 - **Database**: PostgreSQL (via Prisma ORM)
-- **Authentication**: NextAuth.js with credentials provider
+- **Authentication**: NextAuth.js + Firebase Email/Password Auth
 - **Styling**: Tailwind CSS
 - **UI Components**: Radix UI
 - **Charts**: Recharts
@@ -64,6 +64,9 @@ DATABASE_URL="postgresql://postgres:postgres@localhost:5432/office_management"
 # NextAuth.js
 NEXTAUTH_URL=http://localhost:3000
 NEXTAUTH_SECRET="your-secret-key-minimum-32-characters-long"
+
+# Firebase Auth (required for signup + Firebase login)
+FIREBASE_WEB_API_KEY="your-firebase-web-api-key"
 
 # Cloudinary (Optional)
 NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=your-cloud-name
@@ -135,6 +138,7 @@ In your Vercel project dashboard, go to **Settings** → **Environment Variables
 | `DATABASE_URL` | Your PostgreSQL connection string | Production, Preview, Development |
 | `NEXTAUTH_SECRET` | Random secret (32+ chars) | Production, Preview, Development |
 | `NEXTAUTH_URL` | `https://your-app.vercel.app` | Production |
+| `FIREBASE_WEB_API_KEY` | Firebase Project Web API key | Production, Preview, Development |
 | `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` | (Optional) Cloud name | Production, Preview, Development |
 | `CLOUDINARY_API_KEY` | (Optional) API key | Production, Preview, Development |
 | `CLOUDINARY_API_SECRET` | (Optional) API secret | Production, Preview, Development |

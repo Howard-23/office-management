@@ -12,15 +12,15 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const router = useRouter()
 
-  const isLoginPage = pathname === '/login'
+  const isAuthPage = pathname === '/login' || pathname === '/signup'
 
   useEffect(() => {
-    if (status === 'unauthenticated' && !isLoginPage) {
+    if (status === 'unauthenticated' && !isAuthPage) {
       router.push('/login')
     }
-  }, [status, isLoginPage, router])
+  }, [status, isAuthPage, router])
 
-  if (status === 'loading' && !isLoginPage) {
+  if (status === 'loading' && !isAuthPage) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -28,8 +28,8 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
     )
   }
 
-  // Login page - no layout
-  if (isLoginPage) {
+  // Auth pages - no layout
+  if (isAuthPage) {
     return <>{children}</>
   }
 
